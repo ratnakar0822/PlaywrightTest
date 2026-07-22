@@ -4,9 +4,6 @@ import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
 import org.junit.jupiter.api.*;
 import java.awt.*;
-import java.util.regex.Pattern;
-
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class DemoDay {
     private static final boolean HEADLESS = false;
@@ -19,9 +16,7 @@ public class DemoDay {
 
     @Test
     void testUntitledTestCase() throws InterruptedException {
-        page.navigate(APP_URL);
-        System.out.println("Page title - " + page.title());
-        assertThat(page).hasTitle(Pattern.compile("Dashboard"));
+        PlaywrightUtils.navigateAndVerifyTitle(page, APP_URL, "Dashboard");
         page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Tasks")).click();
         page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("List")).click();
         page.locator("#kanbanModal").click();
@@ -38,7 +33,7 @@ public class DemoDay {
     @BeforeAll
     static void launchBrowser() {
         playwright = Playwright.create();
-        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setTimeout(60000).setHeadless(HEADLESS));
+        browser = PlaywrightUtils.launchChromium(playwright, HEADLESS, 60000);
     }
 
     @AfterAll
