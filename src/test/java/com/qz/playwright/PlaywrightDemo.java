@@ -22,7 +22,7 @@ public class PlaywrightDemo {
             //  page.locator("input[value=\"Google Search\"]").click();
         }
         catch (Exception e) {
-            e.printStackTrace();
+            throw new RuntimeException("Playwright demo failed", e);
         }
     }
 }
