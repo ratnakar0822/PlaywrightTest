@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Playwright + TS Code Review Report</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; color: #1f2937; }
+  h1 { margin-bottom: 0.25rem; }
+  .meta { color: #6b7280; margin-bottom: 1.5rem; }
+  .cards { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.75rem 1.25rem; min-width: 120px; }
+  .card b { display: block; font-size: 1.6rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; font-size: 0.9rem; }
+  th { background: #f9fafb; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.82rem; }
+  .badge { padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 0.72rem; font-weight: 600; }
+  .badge.error { background: #dc2626; }
+  .badge.warning { background: #d97706; }
+  .badge.info { background: #0891b2; }
+  tr.sev-error { background: #fef2f2; }
+</style>
+</head>
+<body>
+  <h1>Playwright + TypeScript Code Review Report</h1>
+  <div class="meta">Generated 2026-07-23T10:44:43.526Z — offline, rule-based analysis (no tokens/network).</div>
+  <div class="cards">
+    <div class="card">Files scanned<b>2</b></div>
+    <div class="card">Total findings<b>13</b></div>
+    <div class="card">Errors<b style="color:#dc2626">4</b></div>
+    <div class="card">Warnings<b style="color:#d97706">7</b></div>
+    <div class="card">Info<b style="color:#0891b2">2</b></div>
+  </div>
+  <table>
+    <thead><tr>
+      <th>Severity</th><th>Type of Standard</th><th>Area</th><th>Location</th><th>Rule</th><th>Suggested Change</th>
+    </tr></thead>
+    <tbody>
+<tr class="sev-error">
+        <td><span class="badge error">ERROR</span></td>
+        <td>Assertions</td>
+        <td>Test body</td>
+        <td><code>tests/dashboard.spec.ts:5:3</code></td>
+        <td><code>require-assertion</code></td>
+        <td>Test &quot;opens tasks&quot; has no assertion. Add at least one expect(...) to verify behavior; a test without assertions cannot fail meaningfully.</td>
+      </tr>
+<tr class="sev-warning">
+        <td><span class="badge warning">WARNING</span></td>
+        <td>Naming Convention</td>
+        <td>Test title</td>
+        <td><code>tests/login.spec.ts:4:1</code></td>
+        <td><code>descriptive-test-title</code></td>
+        <td>Use a behavior-describing title (e.g. &quot;should create a task and show it in the list&quot;) instead of &quot;test&quot;. Good titles document intent and speed up triage.</td>
+      </tr>
+<tr class="sev-error">
+        <td><span class="badge error">ERROR</span></td>
+        <td>Security</td>
+        <td>Secrets</td>
+        <td><code>tests/login.spec.ts:5:9</code></td>
+        <td><code>no-hardcoded-secret</code></td>
+        <td>Never hard-code credentials. Read them from environment variables (process.env) or a secrets manager and inject via Playwright config/fixtures.</td>
+      </tr>
+<tr class="sev-warning">
+        <td><span class="badge warning">WARNING</span></td>
+        <td>Configuration</td>
+        <td>Environment config</td>
+        <td><code>tests/login.spec.ts:6:14</code></td>
+        <td><code>no-hardcoded-url</code></td>
+        <td>Move the base URL to `use: { baseURL }` in playwright.config.ts and navigate with relative paths, e.g. await page.goto('/login'). This makes tests environment-agnostic.</td>
+      </tr>
+<tr class="sev-info">
+        <td><span class="badge info">INFO</span></td>
+        <td>Locator Strategy</td>
+        <td>Locators</td>
+        <td><code>tests/login.spec.ts:7:14</code></td>
+        <td><code>prefer-user-facing-locators</code></td>
+        <td>Prefer resilient, user-facing locators (getByRole, getByLabel, getByPlaceholder, getByText) or getByTestId over CSS id/class selectors that break on markup changes.</td>
+      </tr>
+<tr class="sev-info">
+        <td><span class="badge info">INFO</span></td>
+        <td>Locator Strategy</td>
+        <td>Locators</td>
+        <td><code>tests/login.spec.ts:8:14</code></td>
+        <td><code>prefer-user-facing-locators</code></td>
+        <td>Prefer resilient, user-facing locators (getByRole, getByLabel, getByPlaceholder, getByText) or getByTestId over CSS id/class selectors that break on markup changes.</td>
+      </tr>
+<tr class="sev-warning">
+        <td><span class="badge warning">WARNING</span></td>
+        <td>Locator Strategy</td>
+        <td>Locators</td>
+        <td><code>tests/login.spec.ts:9:14</code></td>
+        <td><code>no-xpath-locator</code></td>
+        <td>Replace the XPath selector with a user-facing locator (getByRole, getByLabel, getByText) or a data-testid (getByTestId).</td>
+      </tr>
+<tr class="sev-error">
+        <td><span class="badge error">ERROR</span></td>
+        <td>Reliability / Anti-Flakiness</td>
+        <td>Waits</td>
+        <td><code>tests/login.spec.ts:10:13</code></td>
+        <td><code>no-hard-wait</code></td>
+        <td>Remove the fixed wait. Rely on Playwright auto-waiting or web-first assertions (e.g. await expect(locator).toBeVisible()) that retry until the condition is met.</td>
+      </tr>
+<tr class="sev-warning">
+        <td><span class="badge warning">WARNING</span></td>
+        <td>Reliability / Anti-Flakiness</td>
+        <td>Waits</td>
+        <td><code>tests/login.spec.ts:11:32</code></td>
+        <td><code>no-networkidle</code></td>
+        <td>Avoid 'networkidle'. Wait for a specific element/response instead, e.g. await expect(locator).toBeVisible() or await page.waitForResponse(url).</td>
+      </tr>
+<tr class="sev-warning">
+        <td><span class="badge warning">WARNING</span></td>
+        <td>Reliability / Anti-Flakiness</td>
+        <td>Test body</td>
+        <td><code>tests/login.spec.ts:12:3</code></td>
+        <td><code>no-conditional-in-test</code></td>
+        <td>Avoid branching/looping inside tests. Tests should be deterministic and linear; move conditional logic into fixtures/helpers or split into separate tests.</td>
+      </tr>
+<tr class="sev-error">
+        <td><span class="badge error">ERROR</span></td>
+        <td>Locator Strategy</td>
+        <td>Locators</td>
+        <td><code>tests/login.spec.ts:12:17</code></td>
+        <td><code>no-element-handle</code></td>
+        <td>Replace page.$()/page.$$() ElementHandles with locators (page.locator(...), getByRole, getByTestId). Locators are strict and auto-waiting.</td>
+      </tr>
+<tr class="sev-warning">
+        <td><span class="badge warning">WARNING</span></td>
+        <td>Maintainability</td>
+        <td>Logging</td>
+        <td><code>tests/login.spec.ts:13:5</code></td>
+        <td><code>no-console-log</code></td>
+        <td>Remove console logging from tests. Use test.step() for readable trace output and rely on the Playwright HTML report / trace viewer for diagnostics.</td>
+      </tr>
+<tr class="sev-warning">
+        <td><span class="badge warning">WARNING</span></td>
+        <td>Assertions</td>
+        <td>Assertions</td>
+        <td><code>tests/login.spec.ts:15:3</code></td>
+        <td><code>prefer-web-first-assertions</code></td>
+        <td>Do not await the value inside expect(...). Pass the locator directly, e.g. await expect(locator).toHaveText(...), so the assertion auto-retries.</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

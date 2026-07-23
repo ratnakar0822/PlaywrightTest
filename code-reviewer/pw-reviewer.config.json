@@ -1,0 +1,13 @@
+{
+  "include": ["tests/**", "e2e/**", "src/**", "**/*.spec.ts", "**/*.test.ts"],
+  "exclude": ["node_modules/**", "dist/**", "build/**", "coverage/**", "playwright-report/**"],
+  "specFilePattern": "\\.(spec|test)\\.ts$",
+  "maxTestStatements": 25,
+  "failOn": "error",
+  "reporters": ["console", "markdown", "json", "html"],
+  "outputDir": "pw-review-report",
+  "rules": {
+    "prefer-user-facing-locators": { "severity": "info" },
+    "max-test-statements": { "enabled": true, "severity": "info" }
+  }
+}
