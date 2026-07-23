@@ -1,0 +1,44 @@
+{
+  "name": "pw-ts-reviewer",
+  "version": "1.0.0",
+  "description": "Offline, configurable code-review agent for Playwright + TypeScript test automation frameworks. No API tokens, no network — rule-based best-practice analysis with a detailed report.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "pw-review": "dist/cli.js"
+  },
+  "main": "dist/engine.js",
+  "files": [
+    "dist",
+    "pw-reviewer.config.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "review": "node dist/cli.js",
+    "review:self": "node dist/cli.js --root examples",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "node dist/cli.js --root examples --reporters console --no-color"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "peerDependencies": {
+    "typescript": ">=4.5"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.30",
+    "typescript": "5.4.5"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "code-review",
+    "linter",
+    "test-automation",
+    "best-practices",
+    "offline"
+  ]
+}
