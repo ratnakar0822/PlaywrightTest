@@ -193,6 +193,30 @@ ${rows || '<tr><td colspan="6">No issues found.</td></tr>'}
 
 /* ---------------------------- Dispatcher ----------------------------- */
 
+/** Report artifact filenames this tool generates. */
+export const REPORT_FILES = ["report.json", "report.md", "report.html"] as const;
+
+/**
+ * Delete report artifacts left by previous runs from the output directory so
+ * that each review starts from a clean slate. Only removes the known
+ * report.* files this tool produces — never user files.
+ */
+export function cleanOldReports(absOut: string): string[] {
+  const removed: string[] = [];
+  for (const name of REPORT_FILES) {
+    const p = path.join(absOut, name);
+    try {
+      if (fs.existsSync(p)) {
+        fs.rmSync(p);
+        removed.push(p);
+      }
+    } catch {
+      // Ignore failures to remove a stale report; the write below will overwrite it.
+    }
+  }
+  return removed;
+}
+
 export function writeReports(
   result: ReviewResult,
   root: string,
@@ -205,6 +229,9 @@ export function writeReports(
   const absOut = path.isAbsolute(outputDir) ? outputDir : path.join(root, outputDir);
 
   const ensureDir = () => fs.mkdirSync(absOut, { recursive: true });
+
+  // Remove reports from previous runs so stale output never lingers.
+  if (reporters.some((r) => r !== "console")) cleanOldReports(absOut);
 
   for (const r of reporters) {
     switch (r) {
