@@ -15,7 +15,8 @@ and Suggested Change** for every finding.
 - **Easy to integrate.** Drop-in folder, one `npm script`, works with any Playwright + TS
   repo. Exit code `1` when findings breach your `failOn` threshold so it gates CI.
 - **Multiple report formats.** Console (colored), Markdown, JSON, and a self-contained
-  HTML report.
+  HTML report. Old report files in the output directory are cleaned on every run, so you
+  never keep stale results.
 
 ## Install / Build
 
